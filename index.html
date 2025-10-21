@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<link crossorigin="" href="https://fonts.gstatic.com/" rel="preconnect"/>
+<link as="style" href="https://fonts.googleapis.com/css2?display=swap&amp;family=Playfair+Display:wght@700&amp;family=Cormorant+Garamond:wght@400;600&amp;family=Noto+Serif%3Awght%40400%3B500%3B700%3B900&amp;family=Noto+Sans%3Awght%40400%3B500%3B700%3B900&amp;family=Dancing+Script:wght@700" onload="this.rel='stylesheet'" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined" rel="stylesheet"/>
+<title>Stitch Design</title>
+<link href="data:image/x-icon;base64," rel="icon" type="image/x-icon"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style type="text/tailwindcss">
+        :root {
+            --c-pink: #F8C8DC;
+            --c-dark-pink: #E4AEC5;
+            --c-gold: #D4AF37;
+            --c-text-color: #644536;
+        }
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background-color: #FEF9FB;
+            perspective: 1px;
+            transform-style: preserve-3d;
+            overflow-x: hidden;
+            overflow-y: auto;
+        }
+        h1,
+        h2,
+        h3 {
+            font-family: 'Playfair Display', serif;
+        }
+        .stars-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            z-index: -1;
+        }
+        .star {
+            position: absolute;
+            border-radius: 50%;
+            background-color: white;
+            animation: twinkle 5s infinite;
+        }
+        @keyframes twinkle {
+            0%,
+            100% {
+                opacity: 0;
+                transform: scale(0.5);
+            }
+            50% {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        .parallax-bg {
+            position: absolute;
+            top: 0;
+            right: 0;
+            bottom: 0;
+            left: 0;
+            z-index: -1;
+            transform: translateZ(-1px) scale(2);
+        }
+        .calligraphy {
+            font-family: 'Dancing Script', cursive;
+        }
+        .fade-in-up {
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+        }
+        .is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        input[type="radio"]:checked {
+            background-color: var(--c-dark-pink);
+            border-color: var(--c-dark-pink);
+        }
+        input[type="radio"]:focus {
+            ring: 1px solid var(--c-pink);
+        }
+        @keyframes sparkle {
+            0%,
+            100% {
+                box-shadow: 0 0 5px var(--c-gold), 0 0 10px var(--c-gold), 0 0 15px var(--c-gold), 0 0 20px #fff;
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 0 15px var(--c-gold), 0 0 25px var(--c-gold), 0 0 35px var(--c-gold), 0 0 45px #fff;
+                transform: scale(1.05);
+            }
+        }
+        .sparkle-glow {
+            animation: sparkle 2.5s infinite ease-in-out;
+        }
+        .fade-in {
+            opacity: 0;
+            transition: opacity 1.5s ease-out;
+        }
+        .fade-in.is-visible {
+            opacity: 1;
+        }
+        .guestbook-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+        .guestbook-messages::-webkit-scrollbar-track {
+            background: var(--c-pink);
+            border-radius: 10px;
+        }
+        .guestbook-messages::-webkit-scrollbar-thumb {
+            background-color: var(--c-dark-pink);
+            border-radius: 10px;
+            border: 2px solid var(--c-pink);
+        }
+        .quiz-option.selected {
+            background-color: var(--c-dark-pink);
+            color: white;
+            border-color: var(--c-dark-pink);
+        }
+        .quiz-option.correct {
+            background-color: #A8D8B9 !important;
+            color: white !important;
+            border-color: #A8D8B9 !important;
+        }
+        .quiz-option.incorrect {
+            background-color: #F4B8B8 !important;
+            color: white !important;
+            border-color: #F4B8B8 !important;
+        }
+        details>summary {
+            list-style: none;
+        }
+        details>summary::-webkit-details-marker {
+            display: none;
+        }
+        details[open] .plus-icon {
+            transform: rotate(45deg);
+        }
+        @keyframes copied-anim {
+            0% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.7;
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+        }
+        .copied-animation {
+            animation: copied-anim 0.5s ease-in-out;
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+        body {
+            min-height: max(884px, 100dvh);
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-white">
+<div class="stars-container parallax-bg"></div>
+<div class="relative flex size-full min-h-screen flex-col text-[var(--c-text-color)] dark justify-between group/design-root overflow-x-hidden">
+<main class="flex-grow">
+<div class="relative">
+<div class="w-full bg-center bg-no-repeat bg-cover flex flex-col justify-end overflow-hidden min-h-[45vh]">
+<div class="absolute inset-0 bg-gradient-to-t from-[#FEF9FB] via-[#FEF9FB]/80 to-transparent"></div>
+<div class="absolute top-8 left-1/2 -translate-x-1/2 text-center z-10">
+<p class="text-2xl calligraphy text-[var(--c-text-color)] fade-in">Bismillah-ir-Rahman-ir-Rahim</p>
+</div>
+</div>
+<div class="absolute bottom-0 left-0 right-0 text-center p-8 z-10 -mt-20">
+<p class="text-lg text-[var(--c-text-color)] tracking-wider fade-in" style="transition-delay: 0.2s;">
+                        Together with their families
+                    </p>
+<h1 class="text-[var(--c-dark-pink)] text-6xl md:text-7xl font-bold tracking-tight my-2 fade-in calligraphy" style="transition-delay: 0.4s; text-shadow: 1px 1px 3px rgba(212, 175, 55, 0.2);">
+                        Fatima &amp; Ali
+                    </h1>
+<p class="text-lg text-[var(--c-text-color)] tracking-wider fade-in" style="transition-delay: 0.6s;">
+                        request the pleasure of your company at their wedding
+                    </p>
+</div>
+</div>
+<div class="py-12 px-6">
+<div class="text-center max-w-2xl mx-auto space-y-12">
+<div class="relative py-8 px-6 fade-in-up" style="transition-delay: 0.8s;">
+<div class="text-center text-xl italic text-[var(--c-text-color)] mb-12">
+<p class="text-3xl calligraphy text-[var(--c-gold)] mb-4">Dearest [Guest Name],</p>
+<p>"And We created you in pairs." (Quran 78:8)</p>
+<p class="mt-4">With hearts full of gratitude to Allah, we joyfully invite you to share in the celebration of our union. Your presence as we embark on this beautiful journey together would mean the world to us.</p>
+</div>
+<div class="flex justify-center items-center my-12 fade-in-up" style="transition-delay: 1.0s;">
+<div class="w-48 h-48 rounded-full overflow-hidden border-4 border-[var(--c-pink)] shadow-lg transform transition-transform duration-500 hover:scale-105">
+<img alt="Fatima &amp; Ali" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/pw/ADCreHc8a_z_gY8_c4w4q2d6_m8R6c_g5qW_qV_z8k5q8r9i7x6o4l_t3N5m_w2v3x6Y4w7e9t_a2i8k5h7j4f_e_d_c_b_a"/>
+</div>
+</div>
+<div class="relative py-8 px-6 border-2 border-[var(--c-pink)] rounded-xl bg-white/70 backdrop-blur-sm fade-in-up transform transition-transform duration-500 hover:scale-105" style="transition-delay: 1.2s;">
+<div class="absolute -top-5 left-1/2 -translate-x-1/2 bg-[#FEF9FB] px-4">
+<h2 class="text-4xl font-semibold text-[var(--c-text-color)] tracking-wide">
+                                    Our Story
+                                </h2>
+</div>
+<p class="text-lg text-[var(--c-text-color)] mt-4 italic leading-relaxed">"Our first meeting felt like a gentle spring rain after a long winter – unexpected, refreshing, and the beginning of everything beautiful. We discovered a shared love for poetry and rainy afternoons, and in that simple moment, we knew our story was one that Allah had already written."</p>
+</div>
+</div>
+<div class="relative py-8 px-6 border-2 border-[var(--c-pink)] rounded-xl bg-white/70 backdrop-blur-sm fade-in-up" style="transition-delay: 0.2s;">
+<div class="absolute -top-5 left-1/2 -translate-x-1/2 bg-[#FEF9FB] px-4">
+<h2 class="text-4xl font-semibold text-[var(--c-text-color)] tracking-wide">
+                                Wedding Events
+                            </h2>
+</div>
+<div class="space-y-8 mt-4">
+<div class="fade-in-up" style="transition-delay: 0.4s;">
+<h3 class="text-3xl font-semibold text-[var(--c-gold)] tracking-wider calligraphy">
+                                    Mehndi
+                                </h3>
+<p class="text-[var(--c-text-color)] text-lg mt-2 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[var(--c-pink)]">
+                                        calendar_month
+                                    </span> Friday, 22nd August, 2024
+                                </p>
+<p class="text-[var(--c-text-color)] text-lg mt-1 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[var(--c-pink)]">
+                                        schedule
+                                    </span> 7:00 PM Onwards
+                                </p>
+<p class="text-[var(--c-text-color)] text-lg mt-1 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[var(--c-pink)]">
+                                        location_on
+                                    </span> Bride's Residence, 123 Blossom Lane
+                                </p>
+</div>
+<div class="w-3/4 h-px bg-gradient-to-r from-transparent via-[var(--c-pink)] to-transparent mx-auto fade-in-up" style="transition-delay: 0.6s;"></div>
+<div class="fade-in-up" style="transition-delay: 0.8s;">
+<h3 class="text-3xl font-semibold text-[var(--c-gold)] tracking-wider calligraphy">
+                                    Nikkah
+                                </h3>
+<p class="text-[var(--c-text-color)] text-lg mt-2 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[var(--c-pink)]">
+                                        calendar_month
+                                    </span> Saturday, 23rd August, 2024
+                                </p>
+<p class="text-[var(--c-text-color)] text-lg mt-1 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[var(--c-pink)]">
+                                        schedule
+                                    </span> 2:00 PM
+                                </p>
+<p class="text-[var(--c-text-color)] text-lg mt-1 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[var(--c-pink)]">
+                                        location_on
+                                    </span> Masjid Al-Noor, 456 Faith Avenue
+                                </p>
+</div>
+<div class="w-3/4 h-px bg-gradient-to-r from-transparent via-[var(--c-pink)] to-transparent mx-auto fade-in-up" style="transition-delay: 1.0s;"></div>
+<div class="fade-in-up" style="transition-delay: 1.2s;">
+<h3 class="text-3xl font-semibold text-[var(--c-gold)] tracking-wider calligraphy">
+                                    Walima
+                                </h3>
+<p class="text-[var(--c-text-color)] text-lg mt-2 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[var(--c-pink)]">
+                                        calendar_month
+                                    </span> Sunday, 24th August, 2024
+                                </p>
+<p class="text-[var(--c-text-color)] text-lg mt-1 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[var(--c-pink)]">
+                                        schedule
+                                    </span> 6:30 PM
+                                </p>
+<p class="text-[var(--c-text-color)] text-lg mt-1 flex items-center justify-center gap-2">
+<span class="material-symbols-outlined text-[var(--c-pink)]">
+                                        location_on
+                                    </span> The Emerald Ballroom, 789 Celebration St.
+                                </p>
+</div>
+</div>
+</div>
+<div class="relative py-8 px-6 border-2 border-[var(--c-pink)] rounded-xl bg-white/70 backdrop-blur-sm fade-in-up" style="transition-delay: 0.2s;">
+<div class="absolute -top-5 left-1/2 -translate-x-1/2 bg-[#FEF9FB] px-4">
+<h2 class="text-4xl font-semibold text-[var(--c-text-color)] tracking-wide">
+                                Share The Love
+                            </h2>
+</div>
+<div class="mt-4 space-y-6 text-center fade-in-up" style="transition-delay: 0.4s;">
+<p class="text-lg text-[var(--c-text-color)] italic">Help us capture every precious moment. Share your photos and well wishes using our wedding hashtag!</p>
+<div class="flex justify-center items-center">
+<button class="relative group flex items-center gap-3 px-6 py-3 rounded-full bg-gradient-to-r from-[var(--c-pink)] to-[var(--c-gold)]/50 text-white shadow-lg transform transition-transform duration-300 hover:scale-105 hover:shadow-xl hover:shadow-[var(--c-pink)]/50" id="hashtag-btn">
+<span class="font-sans text-xl font-bold text-white" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.2);">#FatimaAndAliForever</span>
+<span class="material-symbols-outlined text-white transition-transform group-hover:rotate-12">content_copy</span>
+<span class="absolute -top-10 left-1/2 -translate-x-1/2 bg-[var(--c-dark-pink)] text-white text-sm px-3 py-1 rounded-md opacity-0 transition-all duration-300 pointer-events-none" id="copied-toast">Copied!</span>
+</button>
+</div>
+</div>
+</div>
+<div class="relative py-8 px-6 border-2 border-[var(--c-pink)] rounded-xl bg-white/70 backdrop-blur-sm fade-in-up" style="transition-delay: 0.2s;">
+<div class="absolute -top-5 left-1/2 -translate-x-1/2 bg-[#FEF9FB] px-4">
+<h2 class="text-4xl font-semibold text-[var(--c-text-color)] tracking-wide">
+                                Interactive Wedding Fun
+                            </h2>
+</div>
+<div class="mt-4 space-y-6">
+<div class="fade-in-up" style="transition-delay: 0.4s;">
+<div class="space-y-4 text-left">
+<h3 class="text-3xl font-semibold text-[var(--c-gold)] tracking-wider calligraphy mb-4 text-center">Cultural Etiquette</h3>
+<details class="group">
+<summary class="flex items-center justify-between p-4 rounded-lg bg-white/50 border border-[var(--c-pink)]/50 cursor-pointer hover:bg-[var(--c-pink)]/30 transition-colors">
+<span class="text-xl font-semibold text-[var(--c-text-color)]">Dress Code</span>
+<span class="material-symbols-outlined text-[var(--c-dark-pink)] transition-transform duration-300 plus-icon">add</span>
+</summary>
+<div class="p-4 bg-white/30 rounded-b-lg border-x border-b border-[var(--c-pink)]/50 text-lg text-[var(--c-text-color)] italic">
+<p>We encourage guests to wear modest, formal attire. For women, this can be a beautiful long dress, a traditional outfit like a shalwar kameez, or a skirt outfit ensuring shoulders and knees are covered. For men, a suit or a formal shirt and trousers are perfect. Headscarves for women are appreciated, especially during the Nikkah ceremony at the Masjid, but are not mandatory.</p>
+</div>
+</details>
+<details class="group">
+<summary class="flex items-center justify-between p-4 rounded-lg bg-white/50 border border-[var(--c-pink)]/50 cursor-pointer hover:bg-[var(--c-pink)]/30 transition-colors">
+<span class="text-xl font-semibold text-[var(--c-text-color)]">Ceremony Customs</span>
+<span class="material-symbols-outlined text-[var(--c-dark-pink)] transition-transform duration-300 plus-icon">add</span>
+</summary>
+<div class="p-4 bg-white/30 rounded-b-lg border-x border-b border-[var(--c-pink)]/50 text-lg text-[var(--c-text-color)] italic">
+<p>During the Nikkah (marriage ceremony), seating will be segregated by gender. We appreciate your understanding and respect for this tradition. The ceremony involves verses from the Quran and the exchange of vows. Please maintain a respectful silence during the proceedings. Congratulations are typically offered to the couple and their families after the ceremony concludes.</p>
+</div>
+</details>
+<details class="group">
+<summary class="flex items-center justify-between p-4 rounded-lg bg-white/50 border border-[var(--c-pink)]/50 cursor-pointer hover:bg-[var(--c-pink)]/30 transition-colors">
+<span class="text-xl font-semibold text-[var(--c-text-color)]">General Respect</span>
+<span class="material-symbols-outlined text-[var(--c-dark-pink)] transition-transform duration-300 plus-icon">add</span>
+</summary>
+<div class="p-4 bg-white/30 rounded-b-lg border-x border-b border-[var(--c-pink)]/50 text-lg text-[var(--c-text-color)] italic">
+<p>We kindly request that guests refrain from consuming alcohol, as our celebration will be alcohol-free. When greeting guests of the opposite gender, a simple nod and a smile are appropriate if you are unsure. Your presence is the greatest gift, but if you wish to give a gift, monetary gifts are customary and appreciated.</p>
+</div>
+</details>
+</div>
+</div>
+<div class="mt-8 pt-6 border-t-2 border-dashed border-[var(--c-pink)] fade-in-up" style="transition-delay: 0.6s;">
+<h3 class="text-3xl font-semibold text-[var(--c-gold)] tracking-wider calligraphy mb-4">How Well Do You Know Us?</h3>
+<div class="text-left max-w-sm mx-auto" id="quiz-container">
+<div class="text-lg text-[var(--c-text-color)] font-semibold mb-4 text-center" id="quiz-question">Where did we first meet?</div>
+<div class="grid grid-cols-1 gap-3" id="quiz-options">
+<button class="quiz-option p-3 rounded-lg border-2 border-[var(--c-pink)] text-[var(--c-text-color)] bg-white/80 hover:bg-[var(--c-pink)]/50 transition-colors duration-200" data-answer="1">At a poetry night</button>
+<button class="quiz-option p-3 rounded-lg border-2 border-[var(--c-pink)] text-[var(--c-text-color)] bg-white/80 hover:bg-[var(--c-pink)]/50 transition-colors duration-200" data-answer="0">A mutual friend's wedding</button>
+<button class="quiz-option p-3 rounded-lg border-2 border-[var(--c-pink)] text-[var(--c-text-color)] bg-white/80 hover:bg-[var(--c-pink)]/50 transition-colors duration-200" data-answer="0">In a coffee shop</button>
+</div>
+<div class="mt-4 text-center text-lg italic text-[var(--c-dark-pink)] opacity-0 transition-opacity duration-500 h-6" id="quiz-feedback"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="relative py-8 px-6 border-2 border-[var(--c-pink)] rounded-xl bg-white/70 backdrop-blur-sm fade-in-up" style="transition-delay: 0.2s;">
+<div class="absolute -top-5 left-1/2 -translate-x-1/2 bg-[#FEF9FB] px-4">
+<h2 class="text-4xl font-semibold text-[var(--c-text-color)] tracking-wide">
+                                Guest Book
+                            </h2>
+</div>
+<div class="mt-4 space-y-6">
+<div class="guestbook-messages max-h-60 overflow-y-auto p-4 space-y-4 fade-in-up" style="transition-delay: 0.4s;">
+<div class="p-4 bg-white/50 rounded-lg border border-[var(--c-pink)]/50 text-left">
+<p class="text-lg italic text-[var(--c-text-color)]">"May Allah bless your union with endless love, joy, and companionship. So happy for you both!"</p>
+<p class="text-right text-[var(--c-dark-pink)] font-semibold mt-2 calligraphy text-xl">- Auntie &amp; Uncle Ahmed</p>
+</div>
+<div class="p-4 bg-white/50 rounded-lg border border-[var(--c-pink)]/50 text-left">
+<p class="text-lg italic text-[var(--c-text-color)]">"Congratulations, Fatima and Ali! Your love story is an inspiration. Wishing you a lifetime of happiness."</p>
+<p class="text-right text-[var(--c-dark-pink)] font-semibold mt-2 calligraphy text-xl">- The Khan Family</p>
+</div>
+<div class="p-4 bg-white/50 rounded-lg border border-[var(--c-pink)]/50 text-left">
+<p class="text-lg italic text-[var(--c-text-color)]">"So excited to celebrate with you! May your life together be as beautiful as your wedding day. Barakallahu Lakuma."</p>
+<p class="text-right text-[var(--c-dark-pink)] font-semibold mt-2 calligraphy text-xl">- Aisha</p>
+</div>
+</div>
+<form class="space-y-4 fade-in-up" id="guestbook-form" style="transition-delay: 0.6s;">
+<label class="text-2xl font-semibold text-[var(--c-gold)] tracking-wider calligraphy mb-2 block text-center" for="guestbook-message">Leave Your Well Wishes</label>
+<input class="block w-full max-w-xs mx-auto rounded-lg border-[var(--c-pink)] text-center text-[var(--c-text-color)] focus:border-[var(--c-dark-pink)] focus:ring-[var(--c-dark-pink)]" id="guestbook-name" placeholder="Your Name" type="text"/>
+<textarea class="block w-full max-w-xs mx-auto rounded-lg border-[var(--c-pink)] text-[var(--c-text-color)] focus:border-[var(--c-dark-pink)] focus:ring-[var(--c-dark-pink)]" id="guestbook-message" placeholder="Your message..." rows="3"></textarea>
+<div class="flex justify-center">
+<button class="flex min-w-[84px] cursor-pointer items-center justify-center overflow-hidden rounded-lg h-10 px-5 bg-[var(--c-gold)] text-white text-md font-bold tracking-widest uppercase shadow-lg shadow-[var(--c-gold)]/30 transition-all hover:bg-[#c9a32b] hover:shadow-xl hover:shadow-[var(--c-gold)]/50 transform hover:-translate-y-0.5" id="submit-message-btn">
+<span class="truncate">Add Message</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+<div class="relative py-8 px-6 border-2 border-[var(--c-pink)] rounded-xl bg-white/70 backdrop-blur-sm fade-in-up" style="transition-delay: 0.2s;">
+<div class="absolute -top-5 left-1/2 -translate-x-1/2 bg-[#FEF9FB] px-4">
+<h2 class="text-4xl font-semibold text-[var(--c-text-color)] tracking-wide">Share The Joy</h2>
+</div>
+<div class="mt-4 space-y-6 text-center fade-in-up" style="transition-delay: 0.4s;">
+<p class="text-lg text-[var(--c-text-color)] italic">Help us share the blessing of this union. Share this invitation with friends and family.</p>
+<div class="flex justify-center items-center gap-4">
+<a class="w-12 h-12 flex items-center justify-center rounded-full bg-[var(--c-gold)] text-white shadow-lg transform transition-transform duration-300 hover:scale-110 hover:shadow-xl hover:shadow-[var(--c-gold)]/50" href="#"><span class="material-symbols-outlined">share</span></a>
+<a class="w-12 h-12 flex items-center justify-center rounded-full bg-[var(--c-dark-pink)] text-white shadow-lg transform transition-transform duration-300 hover:scale-110 hover:shadow-xl hover:shadow-[var(--c-dark-pink)]/50" href="#"><span class="material-symbols-outlined">sms</span></a>
+<a class="w-12 h-12 flex items-center justify-center rounded-full bg-gradient-to-br from-pink-500 to-yellow-500 text-white shadow-lg transform transition-transform duration-300 hover:scale-110 hover:shadow-xl" href="#"><svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919.058-1.265.07-1.644.07-4.849h.001zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948s.014 3.667.072 4.947c.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072s3.667-.014 4.947-.072c4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.947s-.014-3.667-.072-4.947c-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.689-.072-4.948-.072zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.162 6.162 6.162 6.162-2.759 6.162-6.162-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4s1.791-4 4-4 4 1.79 4 4-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"></path></svg></a>
+<button class="w-12 h-12 flex items-center justify-center rounded-full bg-white border border-[var(--c-pink)] text-[var(--c-dark-pink)] shadow-lg transform transition-transform duration-300 hover:scale-110 hover:shadow-xl hover:shadow-[var(--c-pink)]/50" id="copy-link-btn" title="Copy Link">
+<span class="material-symbols-outlined">link</span>
+</button>
+</div>
+<p class="text-sm text-[var(--c-dark-pink)] opacity-0 transition-opacity duration-300" id="copy-success">Link copied to clipboard!</p>
+</div>
+</div>
+<div class="relative py-8 px-6 border-2 border-[var(--c-pink)] rounded-xl bg-white/70 backdrop-blur-sm fade-in-up" style="transition-delay: 0.2s;">
+<div class="absolute -top-5 left-1/2 -translate-x-1/2 bg-[#FEF9FB] px-4">
+<h2 class="text-4xl font-semibold text-[var(--c-text-color)] tracking-wide">
+                                RSVP
+                            </h2>
+</div>
+<form class="space-y-6 mt-4 text-lg text-left" id="rsvp-form">
+<div class="fade-in-up" style="transition-delay: 0.4s;">
+<label class="text-2xl font-semibold text-[var(--c-gold)] tracking-wider calligraphy mb-2 block text-center">Will you be celebrating with us?</label>
+<div class="flex justify-center gap-8 text-[var(--c-text-color)]">
+<div class="flex items-center">
+<input class="h-4 w-4 border-[var(--c-pink)] text-[var(--c-dark-pink)] focus:ring-[var(--c-dark-pink)]" id="attending" name="attendance" type="radio" value="yes"/>
+<label class="ml-2 block" for="attending">Joyfully Accept</label>
+</div>
+<div class="flex items-center">
+<input class="h-4 w-4 border-[var(--c-pink)] text-[var(--c-dark-pink)] focus:ring-[var(--c-dark-pink)]" id="not-attending" name="attendance" type="radio" value="no"/>
+<label class="ml-2 block" for="not-attending">Regretfully Decline</label>
+</div>
+</div>
+</div>
+<div class="fade-in-up" style="transition-delay: 0.6s;">
+<label class="text-2xl font-semibold text-[var(--c-gold)] tracking-wider calligraphy mb-2 block text-center" for="guest-count">Number of Guests</label>
+<input class="block w-full max-w-xs mx-auto rounded-lg border-[var(--c-pink)] text-center text-[var(--c-text-color)] focus:border-[var(--c-dark-pink)] focus:ring-[var(--c-dark-pink)]" id="guest-count" min="1" placeholder="e.g. 2" type="number"/>
+</div>
+<div class="fade-in-up" style="transition-delay: 0.8s;">
+<label class="text-2xl font-semibold text-[var(--c-gold)] tracking-wider calligraphy mb-2 block text-center">Meal Preference (for Walima)</label>
+<div class="flex flex-wrap justify-center gap-4 text-sm sm:gap-8 text-[var(--c-text-color)]">
+<div class="flex items-center">
+<input class="h-4 w-4 border-[var(--c-pink)] text-[var(--c-dark-pink)] focus:ring-[var(--c-dark-pink)]" id="chicken" name="meal" type="radio" value="chicken"/>
+<label class="ml-2 block" for="chicken">Chicken Biryani</label>
+</div>
+<div class="flex items-center">
+<input class="h-4 w-4 border-[var(--c-pink)] text-[var(--c-dark-pink)] focus:ring-[var(--c-dark-pink)]" id="lamb" name="meal" type="radio" value="lamb"/>
+<label class="ml-2 block" for="lamb">Lamb Korma</label>
+</div>
+<div class="flex items-center">
+<input class="h-4 w-4 border-[var(--c-pink)] text-[var(--c-dark-pink)] focus:ring-[var(--c-dark-pink)]" id="veg" name="meal" type="radio" value="veg"/>
+<label class="ml-2 block" for="veg">Vegetable Pulao</label>
+</div>
+</div>
+</div>
+<div class="fade-in-up" style="transition-delay: 1.0s;">
+<label class="text-2xl font-semibold text-[var(--c-gold)] tracking-wider calligraphy mb-2 block text-center" for="message">Message for the Couple</label>
+<textarea class="block w-full max-w-xs mx-auto rounded-lg border-[var(--c-pink)] text-[var(--c-text-color)] focus:border-[var(--c-dark-pink)] focus:ring-[var(--c-dark-pink)]" id="message" placeholder="Leave your well wishes..." rows="4"></textarea>
+</div>
+</form>
+<div class="hidden text-center mt-8 fade-in-up" id="confirmation-message">
+<span class="material-symbols-outlined text-6xl text-[var(--c-gold)]">celebration</span>
+<p class="text-2xl calligraphy text-[var(--c-dark-pink)] mt-2">Thank You!</p>
+<p class="text-lg text-[var(--c-text-color)]">Your RSVP has been received. We can't wait to celebrate with you!</p>
+</div>
+</div>
+</div>
+</div></main>
+<footer class="pb-8 pt-4">
+<div class="flex px-6 justify-center">
+<button class="flex min-w-[84px] w-full max-w-xs cursor-pointer items-center justify-center overflow-hidden rounded-lg h-12 px-6 bg-[var(--c-dark-pink)] text-white text-lg font-bold tracking-widest uppercase shadow-lg shadow-[var(--c-dark-pink)]/40 transition-all hover:bg-[var(--c-pink)] hover:shadow-xl hover:shadow-[var(--c-dark-pink)]/60 transform hover:-translate-y-1 fade-in-up sparkle-glow" id="submit-btn" style="transition-delay: 1.2s;">
+<span class="truncate">Submit RSVP</span>
+</button>
+</div>
+</footer>
+</div>
+<script>
+        // Star background generation
+        document.addEventListener('DOMContentLoaded', () => {
+            const starsContainer = document.querySelector('.stars-container');
+            const numStars = 100;
+            const colors = ['var(--c-gold)', 'var(--c-pink)', 'white'];
+            for (let i = 0; i < numStars; i++) {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                const size = Math.random() * 3 + 1;
+                star.style.width = `${size}px`;
+                star.style.height = `${size}px`;
+                star.style.top = `${Math.random() * 100}%`;
+                star.style.left = `${Math.random() * 100}%`;
+                star.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                star.style.animationDelay = `${Math.random() * 5}s`;
+                star.style.animationDuration = `${Math.random() * 3 + 4}s`; // 4s to 7s duration
+                starsContainer.appendChild(star);
+            }
+        });
+        // Simple scroll animation trigger
+        const animatedElements = document.querySelectorAll('.fade-in, .fade-in-up');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('is-visible');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.1
+        });
+        animatedElements.forEach(el => {
+            observer.observe(el);
+        });
+        // RSVP Submission Animation
+        const rsvpForm = document.getElementById('rsvp-form');
+        const submitBtn = document.getElementById('submit-btn');
+        const confirmationMessage = document.getElementById('confirmation-message');
+        submitBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            rsvpForm.style.transition = 'opacity 0.5s ease-out, transform 0.5s ease-out';
+            rsvpForm.style.opacity = '0';
+            rsvpForm.style.transform = 'scale(0.95)';
+            setTimeout(() => {
+                rsvpForm.classList.add('hidden');
+                confirmationMessage.classList.remove('hidden');
+                confirmationMessage.classList.add('is-visible');
+                submitBtn.style.opacity = '0';
+                submitBtn.style.pointerEvents = 'none';
+            }, 500);
+        });
+        // Guest Book Submission
+        const guestbookForm = document.getElementById('guestbook-form');
+        const guestbookMessageBtn = document.getElementById('submit-message-btn');
+        const guestbookMessagesContainer = document.querySelector('.guestbook-messages');
+        guestbookMessageBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const nameInput = document.getElementById('guestbook-name');
+            const messageInput = document.getElementById('guestbook-message');
+            const name = nameInput.value || "Anonymous";
+            const message = messageInput.value;
+            if (message.trim() !== '') {
+                const newMessageDiv = document.createElement('div');
+                newMessageDiv.className = 'p-4 bg-white/50 rounded-lg border border-[var(--c-pink)]/50 text-left opacity-0 translate-y-4 transition-all duration-500 ease-out';
+                newMessageDiv.innerHTML = `
+                <p class="text-lg italic text-[var(--c-text-color)]">"${message}"</p>
+                <p class="text-right text-[var(--c-dark-pink)] font-semibold mt-2 calligraphy text-xl">- ${name}</p>
+            `;
+                guestbookMessagesContainer.prepend(newMessageDiv);
+                // Trigger animation
+                setTimeout(() => {
+                    newMessageDiv.classList.remove('opacity-0', 'translate-y-4');
+                }, 50);
+                nameInput.value = '';
+                messageInput.value = '';
+                guestbookMessagesContainer.scrollTop = 0;
+            }
+        });
+        // Share functionality
+        const copyBtn = document.getElementById('copy-link-btn');
+        const copySuccess = document.getElementById('copy-success');
+        copyBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            const url = window.location.href;
+            navigator.clipboard.writeText(url).then(() => {
+                copySuccess.style.opacity = '1';
+                setTimeout(() => {
+                    copySuccess.style.opacity = '0';
+                }, 2000);
+            }, () => {
+                // Fallback for older browsers
+                alert('Could not copy link. Please copy it manually from the address bar.');
+            });
+        });
+        // Quiz functionality
+        const quizOptions = document.querySelectorAll('.quiz-option');
+        const quizFeedback = document.getElementById('quiz-feedback');
+        let quizAnswered = false;
+        quizOptions.forEach(option => {
+            option.addEventListener('click', () => {
+                if (quizAnswered) return;
+                quizAnswered = true;
+                const isCorrect = option.getAttribute('data-answer') === '1';
+                // Remove selection from all buttons first
+                quizOptions.forEach(btn => btn.classList.remove('selected'));
+                // Add selection to clicked button
+                option.classList.add('selected');
+                setTimeout(() => {
+                    if (isCorrect) {
+                        option.classList.add('correct');
+                        quizFeedback.textContent = "That's right! Mashallah!";
+                    } else {
+                        option.classList.add('incorrect');
+                        quizFeedback.textContent = "Not quite! Good guess though.";
+                        // Highlight the correct answer
+                        document.querySelector('.quiz-option[data-answer="1"]').classList.add('correct');
+                    }
+                    quizFeedback.style.opacity = '1';
+                }, 300);
+            });
+        });
+        // Hashtag copy functionality
+        const hashtagBtn = document.getElementById('hashtag-btn');
+        const copiedToast = document.getElementById('copied-toast');
+        hashtagBtn.addEventListener('click', () => {
+            const hashtagText = '#FatimaAndAliForever';
+            navigator.clipboard.writeText(hashtagText).then(() => {
+                hashtagBtn.classList.add('copied-animation');
+                copiedToast.style.opacity = '1';
+                setTimeout(() => {
+                    copiedToast.style.opacity = '0';
+                    hashtagBtn.classList.remove('copied-animation');
+                }, 2000);
+            });
+        });
+    </script>
+
+</body></html>
